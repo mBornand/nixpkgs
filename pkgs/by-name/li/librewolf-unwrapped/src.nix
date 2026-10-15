@@ -2,6 +2,7 @@
   lib,
   fetchurl,
   fetchFromForgejo,
+  fetchFromGitHub,
 }:
 let
   src = lib.importJSON ./src.json;
@@ -24,4 +25,13 @@ in
   );
 
   firefoxVersion = src.firefox.version;
+
+  l10n = fetchFromGitHub (
+    src.l10n
+    // {
+      owner = "mozilla-l10n";
+      repo = "firefox-l10n";
+      name = "firefox-l10n";
+    }
+  );
 }

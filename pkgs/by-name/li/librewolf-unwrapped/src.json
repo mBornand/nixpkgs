@@ -7,5 +7,9 @@
   "firefox": {
     "version": "161.0.1",
     "hash": "sha512-wL7xwnhNK3Nd1pkUZBDbCiNqDOjXrj2me77SO1E0VP0IxDVM6cZ5EBQWRhs/w4f8XaPy1/m3pIWZUCXDkeUI5w=="
+  },
+  "l10n": {
+    "rev": "1ccd8a9a31a6c858f281798805b92b609b22b55b",
+    "hash": "sha256-jgezZn/NuJFCaXEpF9T7mWr2swWmHfoxMuaBWDEdIm0="
   }
 }

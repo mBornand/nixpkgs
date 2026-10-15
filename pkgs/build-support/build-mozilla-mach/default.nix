@@ -628,6 +628,7 @@ buildStdenv.mkDerivation {
 
   postBuild = ''
     cd ..
+    cat browser/locales/shipped-locales | xargs ./mach package-multi-locale --locales
   '';
 
   makeFlags = extraMakeFlags;
