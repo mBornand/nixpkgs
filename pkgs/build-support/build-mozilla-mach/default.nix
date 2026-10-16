@@ -203,6 +203,8 @@ in
   # > the experience of Firefox users, you won't have any issues using the
   # > official branding.
   enableOfficialBranding ? true,
+
+  enableMultiLocalesBuild ? false,
 }:
 
 assert stdenv.cc.libc or null != null;
@@ -296,6 +298,8 @@ let
       "cairo-cocoa"
     else
       "cairo-gtk3${lib.optionalString withWayland "-wayland"}";
+
+  get_locales = ''cat browser/locales/shipped-locales | sed "s/en-US//g" | tr -s "\n" " " | sed "s/\s*$//g"'';
 
 in
 
@@ -626,9 +630,11 @@ buildStdenv.mkDerivation {
     cd objdir
   '';
 
-  postBuild = ''
+  postBuild = lib.optionalString enableMultiLocalesBuild ''
+    make $(eval echo chrome-{${get_locales} | sed "s/\s\+/,/g"})
+  ''
+  +''
     cd ..
-    cat browser/locales/shipped-locales | xargs ./mach package-multi-locale --locales
   '';
 
   makeFlags = extraMakeFlags;
@@ -659,6 +665,10 @@ buildStdenv.mkDerivation {
     ''
     + ''
       cd objdir
+      #cp -r dist/librewolf $out/lib/librewolf
+    ''
+    + lib.optionalString enableMultiLocalesBuild ''
+      export LOCALES="$(${get_locales})"
     '';
 
   # The target will prepare .app bundle

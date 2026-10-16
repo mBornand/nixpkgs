@@ -60,4 +60,6 @@ in
     # This will not override the branding as `branding` is already set to the official
     # Librewolf branding.
     enableOfficialBranding = true;
+
+    enableMultiLocalesBuild = true;
   }
