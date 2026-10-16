@@ -298,12 +298,13 @@ let
       "cairo-cocoa"
     else
       "cairo-gtk3${lib.optionalString withWayland "-wayland"}";
-
-  get_locales = ''cat browser/locales/shipped-locales | sed "s/en-US//g" | tr -s "\n" " " | sed "s/\s*$//g"'';
-
 in
 
-buildStdenv.mkDerivation {
+buildStdenv.mkDerivation (finalAttrs:
+let
+  get_locales = ''cat $NIX_BUILD_TOP/${finalAttrs.src.name}/browser/locales/shipped-locales | sed "s/en-US//g" | tr -s "\n" " " | sed "s/\s*$//g"'';
+in
+{
   pname = "${pname}-unwrapped";
   version = packageVersion;
 
@@ -753,4 +754,4 @@ buildStdenv.mkDerivation {
   dontUpdateAutotoolsGnuConfigScripts = true;
 
   requiredSystemFeatures = [ "big-parallel" ];
-}
+})
