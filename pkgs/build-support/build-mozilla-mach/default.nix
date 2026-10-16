@@ -631,7 +631,7 @@ buildStdenv.mkDerivation {
   '';
 
   postBuild = lib.optionalString enableMultiLocalesBuild ''
-    make $(eval echo chrome-{${get_locales} | sed "s/\s\+/,/g"})
+    make $(eval echo chrome-{$(${get_locales} | sed "s/\s\+/,/g")})
   ''
   +''
     cd ..
