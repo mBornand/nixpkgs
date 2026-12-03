@@ -43,7 +43,7 @@ in
     chmod -R u+w -- "${source.name}"
     # This layout is required for the patch script to work
     mv firefox-${firefoxVersion} ${source.name}/librewolf-${packageVersion}
-    mv ../firefox-l10n ${source.name}/librewolf-${packageVersion}/lw/l10n
+    mv ${l10n.name} ${source.name}/librewolf-${packageVersion}/lw/l10n
     chmod -R u+w -- "$sourceRoot"
   '';
 
