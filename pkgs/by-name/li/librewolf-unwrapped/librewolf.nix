@@ -40,11 +40,12 @@ in
   ];
 
   extraPostUnpack = ''
-    chmod -R u+w -- "${source.name}"
+    chmod -R u+w -- .
     # This layout is required for the patch script to work
     mv firefox-${firefoxVersion} ${source.name}/librewolf-${packageVersion}
+
+    mkdir -p ${source.name}/librewolf-${packageVersion}/lw
     mv ${l10n.name} ${source.name}/librewolf-${packageVersion}/lw/l10n
-    chmod -R u+w -- "$sourceRoot"
   '';
 
   sourceRoot = "${source.name}/librewolf-${packageVersion}";
