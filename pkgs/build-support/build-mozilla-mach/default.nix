@@ -302,7 +302,7 @@ in
 
 buildStdenv.mkDerivation (finalAttrs:
 let
-  get_locales = ''cat $src/browser/locales/shipped-locales | sed "s/en-US//g" | tr -s "\n" " " | sed "s/\s*$//g"'';
+  get_locales = ''cat $NIX_BUILD_TOP/$sourceRoot/browser/locales/shipped-locales | sed "s/en-US//g" | tr -s "\n" " " | sed "s/\s*$//g"'';
 in
 {
   pname = "${pname}-unwrapped";
