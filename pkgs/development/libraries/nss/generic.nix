@@ -25,6 +25,8 @@
   nixosTests,
   nss_latest,
   nix-update-script,
+  globalPolicyPath ? "/etc/pki/nssdb",
+  globalPolicyFile ? "pkcs11.txt",
 }:
 
 let
@@ -167,6 +169,10 @@ stdenv.mkDerivation rec {
       "-mavx2"
       "-maes"
       "-mpclmul"
+    ]
+    ++ lib.optionals (globalPolicyPath != null && globalPolicyFile != null) [
+      "-DPOLICY_PATH=\"${globalPolicyPath}\""
+      "-DPOLICY_FILE=\"${globalPolicyFile}\""
     ]
   );
 
